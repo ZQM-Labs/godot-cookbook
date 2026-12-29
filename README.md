@@ -95,7 +95,7 @@ godot-cookbook/
 1. Add GDScript signal/autoload patterns with small examples.
 2. Add a reusable quest-state model with deterministic tests.
 3. Add project layout and asset-import/export guidance.
-4. Add headless Godot validation when the pinned engine is available in CI.
+4. Expand the existing pinned Godot 4.7.2 headless smoke test with additional scenes and interaction assertions; CI already downloads and verifies the engine before running the current smoke test.
 
 ## How this cookbook connects to the ZQM Labs stack
 
