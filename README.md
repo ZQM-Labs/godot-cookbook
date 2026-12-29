@@ -15,13 +15,13 @@ A **Godot cookbook** for quest-style games: scenes, GDScript, input, project str
 
 ## Repository role and status
 
-**Status:** Active, public — first-scene project and static contract tests added. The pattern list distinguishes implemented content from planned work.
+**Status:** Active, public — first-scene project, Python static contract tests, and a pinned Godot 4.7.2 headless runtime smoke test are implemented. CI downloads the engine, verifies its SHA-256 and version, loads the scene, and checks that activation updates visible counter/status state. This is a focused Linux headless smoke test, not a full editor, rendering, platform, or input-device validation matrix.
 
 **What this repository is:** Practical Godot patterns for scene lifecycle, UI/input, project structure, and asset delivery.
 
 **What it contributes:** Part of the ZQM Labs game-development portfolio. It complements ZQM Computing's geospatial engineering repositories by focusing on the game client and playable experience.
 
-**Quality bar:** Keep scene references valid, use engine-native controls where possible, include keyboard-accessible interactions, and test with the documented Godot version. Static checks are useful guardrails but do not establish engine runtime compatibility.
+**Quality bar:** Keep scene references valid, use engine-native controls where possible, include keyboard-accessible interactions, and test with the documented Godot version. CI's headless smoke test covers scene loading and programmatic button activation; it does not establish visual rendering quality, physical keyboard/touch behavior, or compatibility across platforms.
 
 ## Who this is for
 
@@ -76,6 +76,7 @@ godot-cookbook/
 │       ├── main.gd
 │       ├── README.md
 │       └── tests/
+│           ├── runtime_smoke.gd
 │           └── test_scene_contract.py
 ├── README.md
 └── LICENSE
