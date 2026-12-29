@@ -37,7 +37,20 @@ Game developers building playable games with Godot, especially scene-based and q
 - Python 3.11+ for dependency-free static contract tests
 - The Godot editor or command-line executable for runtime verification
 
-## Patterns
+## Quickstart
+
+Open `examples/01-first-scene/project.godot` in Godot 4.7.2 and run the project.
+
+Run static contract checks from the example directory:
+
+```sh
+cd examples/01-first-scene
+python -m unittest discover -s tests -v
+```
+
+These checks verify project and scene references and key interaction/status strings; they do not parse GDScript or replace an engine smoke test.
+
+## Examples / Patterns
 
 ### 01 — First playable scene (implemented)
 
@@ -54,19 +67,6 @@ A maintainable layout for scenes, scripts, assets, and exports as a game grows.
 ### 04 — Asset pipeline (planned)
 
 Importing and versioning art/audio, WebP textures, export presets, and reproducible builds.
-
-## Quickstart
-
-Open `examples/01-first-scene/project.godot` in Godot 4.7.2 and run the project.
-
-Run static contract checks from the example directory:
-
-```sh
-cd examples/01-first-scene
-python -m unittest discover -s tests -v
-```
-
-These checks verify project and scene references and key interaction/status strings; they do not parse GDScript or replace an engine smoke test.
 
 ## Repository layout
 
@@ -122,10 +122,6 @@ Use this repository for the **game client and engine layer**. It is not the sour
 
 These repositories are **complementary recipes, not a pre-integrated application**. Their examples do not automatically share schemas, credentials, deployments, or runtime configuration. Integration work must document the API contract, identity mapping, entitlement schema, environment variables, and failure/retry behavior before connecting real services.
 
-## Contributing
-
-Each pattern should include a minimal project or runnable example, exact verification commands, target engine version, known limitations, and input/accessibility considerations. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
-
 ## Validation
 
 The `examples.yml` workflow runs Python 3.12 static contract tests and a Godot 4.7.2 headless runtime smoke test. CI downloads the official Linux engine binary, verifies its SHA-256 and version, loads the actual scene, emits the button's `pressed` signal, and asserts that activation counter/status text updates. The smoke test does not validate rendered layout, editor interaction, mobile input hardware, platform exports, or full visual accessibility. Manual narrow/desktop viewport checks remain required.
@@ -156,6 +152,10 @@ Client-side counters and state are not proof of purchase, entitlement, or truste
 ## Maintenance
 
 Maintained independently by ZQM Labs. The implemented first scene targets Godot 4.7.2; CI verifies the official Linux binary checksum and runs a headless smoke test, with Python 3.12 used for source-contract checks. Recheck the pinned engine version/checksum before upgrades. Sprite, GDScript, project-structure, and asset-pipeline examples remain planned until implemented and tested.
+
+## Contributing
+
+Each pattern should include a minimal project or runnable example, exact verification commands, target engine version, known limitations, and input/accessibility considerations. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 
