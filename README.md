@@ -1,4 +1,4 @@
-# Godot Cookbook
+# Godot Cookbook — build accessible quest-game scenes and verify runtime state
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -13,7 +13,11 @@
 
 A **Godot cookbook** for quest-style games: scenes, GDScript, input, project structure, and asset pipelines. Examples should be small enough to understand, runnable in the documented engine version, and explicit about what static tests do and do not verify.
 
-## Repository role and status
+## Purpose and scope
+
+build accessible quest-game scenes and verify runtime state This repository documents reusable game-development patterns and their evidence boundaries; it is not a complete production game or release certification.
+
+## Status
 
 **Status:** Active, public — first-scene project, Python static contract tests, and a pinned Godot 4.7.2 headless runtime smoke test are implemented. CI downloads the engine, verifies its SHA-256 and version, loads the scene, and checks that activation updates visible counter/status state. This is a focused Linux headless smoke test, not a full editor, rendering, platform, or input-device validation matrix.
 
@@ -51,7 +55,7 @@ A maintainable layout for scenes, scripts, assets, and exports as a game grows.
 
 Importing and versioning art/audio, WebP textures, export presets, and reproducible builds.
 
-## Quick start
+## Quickstart
 
 Open `examples/01-first-scene/project.godot` in Godot 4.7.2 and run the project.
 
@@ -121,3 +125,38 @@ These repositories are **complementary recipes, not a pre-integrated application
 ## Contributing
 
 Each pattern should include a minimal project or runnable example, exact verification commands, target engine version, known limitations, and input/accessibility considerations. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
+
+## Validation
+
+The `examples.yml` workflow runs Python 3.12 static contract tests and a Godot 4.7.2 headless runtime smoke test. CI downloads the official Linux engine binary, verifies its SHA-256 and version, loads the actual scene, emits the button's `pressed` signal, and asserts that activation counter/status text updates. The smoke test does not validate rendered layout, editor interaction, mobile input hardware, platform exports, or full visual accessibility. Manual narrow/desktop viewport checks remain required.
+
+## Coordinate reference systems and spatial semantics
+
+The first Godot scene is a UI interaction example and does not process geographic coordinates. No CRS/SRID, axis order, or spatial units apply. If future game scenes use map or GPS data, keep geographic coordinates separate from screen and scene coordinates and document CRS, axis order, units, projection, and conversion behavior.
+
+## Data provenance and licensing
+
+The first scene uses generated UI controls and no external art assets or real player data. The runtime counter is presentation state only. For future assets, record source, license, attribution, modification, and export settings; keep player or location data out of fixtures unless synthetic or explicitly approved. Repository code is MIT-licensed; Godot and external assets retain their own terms.
+
+## Performance and operational limits
+
+The current headless smoke test validates scene loading and state updates but does not measure frame rate, memory, GPU rendering, input latency, export size, or device compatibility. The source-level layout contracts do not measure actual rendered dimensions or prove usability at a viewport. Profile and manually inspect representative desktop/mobile targets before deployment.
+
+## Security
+
+Client-side counters and state are not proof of purchase, entitlement, or trusted scores. Do not embed secrets or authoritative access decisions in the game client. Validate protected actions server-side, treat imported assets/content as untrusted, and keep external dependencies pinned/reviewed. Preserve keyboard focusability, visible text status, and non-color-only feedback; automated source checks do not replace accessibility review.
+
+## Relationships
+
+- **Browser player:** [quest-player](https://github.com/ZQM-Labs/quest-player) is the current browser-based player; this cookbook documents Godot engine patterns and is not its runtime dependency.
+- **Content authoring:** [quest-authoring](https://github.com/ZQM-Labs/quest-authoring) defines the JSON quest-pack format and validator; compatibility with a Godot importer is not established here.
+- **Map authoring:** [Tiled cookbook](https://github.com/ZQM-Labs/tiled-cookbook) covers map content; integration is project-specific.
+- **Playtest evidence:** [playtests](https://github.com/ZQM-Labs/playtests) stores release-specific field evidence, which is separate from the headless smoke test.
+
+## Maintenance
+
+Maintained independently by ZQM Labs. The implemented first scene targets Godot 4.7.2; CI verifies the official Linux binary checksum and runs a headless smoke test, with Python 3.12 used for source-contract checks. Recheck the pinned engine version/checksum before upgrades. Sprite, GDScript, project-structure, and asset-pipeline examples remain planned until implemented and tested.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Godot and external assets retain their own terms.
