@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   scene-contract:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     name: First scene contract (Python 3.12)
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     timeout-minutes: 30
@@ -30,6 +31,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   godot-runtime:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     name: Godot 4.7.2 headless smoke test
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     timeout-minutes: 30
